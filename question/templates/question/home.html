@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="https://user65647.na.imgto.link/public/20261203/648764da8ff185b28d18d55d-1796042143908.avif">
+    <title>home</title>
+</head>
+<style>
+    body {
+        background-color: #e3fcff;
+    }
+    .card {
+        background: #E2DFD0;
+        height: 100%;
+        width: 60%;
+        box-shadow: 5px 5px 8px #524C42, 10px 10px 8px #32012F;
+        border-radius: 10px;
+        display: block;
+        margin: auto;
+        margin-top: 10%;
+        padding: 10px;
+        white-space: normal;
+    }
+    .button {
+        background-color: #A2D5C6;
+
+    }
+    .button:hover {
+        transform: translateY(-3px);
+        transition: 0.1s;
+    }
+    .set{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .first {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (min-width: 1px) and (max-width: 600px) {
+        h2 {
+            text-align: justify;
+            font-size: 20px;
+        }
+        .card {
+            width: 80%;
+            margin-top: 20%;
+        }
+        h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<body>
+
+    <div class="card">
+        <div class="first">
+            <img  src="https://user65647.na.imgto.link/public/20261202/a5760bd2467e5c2f309ca4e6-1796042143908.avif" width="150" height="150">
+        </div>
+        <h1 style="text-align: center">به سامانه ارزیابی سطح برنامه‌نویسی پایتون خوش آمدید!</h1>
+        <h2 style="text-align: justify">این سامانه با هدف سنجش میزان دانش و مهارت شما در زبان برنامه‌نویسی Python طراحی شده است.<i>
+پایتون یکی از محبوب‌ترین زبان‌های برنامه‌نویسی دنیاست که در زمینه‌هایی مانند هوش مصنوعی، طراحی وب، تحلیل داده و ساخت نرم‌افزار کاربرد دارد.
+در این سامانه می‌توانید با پاسخ‌گویی به مجموعه‌ای از سؤالات متنوع، سطح دانش خود را در زبان پایتون ارزیابی کنید و نقاط قوت و ضعف خود را بهتر بشناسید.
+سؤالات در سه سطح آسان، متوسط و پیشرفته طراحی شده‌اند تا میزان تسلط شما بر مفاهیم مختلف پایتون سنجیده شود.
+هدف ما فقط سنجش دانش شما نیست؛ بلکه کمک به شناخت بهتر مسیر یادگیری و پیشرفت در دنیای برنامه‌نویسی است.
+</i>آماده‌اید سطح برنامه‌نویسی خود را بسنجید؟</h2>
+        <div class="set">
+            <a href="{% url 'question' %}" style="text-decoration: none">
+                <button class="button" style="height: 35px ; width: 80px ; border-radius: 10px ;">شروع</button>
+            </a>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+</body>
+</html>

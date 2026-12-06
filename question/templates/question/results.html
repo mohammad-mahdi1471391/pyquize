@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa"  dir="rtl">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="https://user65647.na.imgto.link/public/20261203/648764da8ff185b28d18d55d-1796042143908.avif">
+    <title>Quiz Results</title>
+<style>
+    @property --progress {
+        syntax: '<number>';
+        initial-value: 33;
+        inherits: false;
+
+      
+    }
+    body {
+        min-height: 100vh;
+        font-family: 'Open Sans', sans-serif;
+        background-color: #FFF8DE;
+    }
+
+    .Circular_Progress {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        background: conic-gradient(var(--clr) calc(var(--progress) * 3.6deg) ,  #eee 0deg);
+        border-radius: 50%;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        animation: progressanim 2s forwards;
+        margin: 0 auto;
+    }
+
+    .Circular_Progress::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 250px;
+        height: 250px;
+        background-color: white;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+    }
+    @keyframes progressanim {
+
+        0%{
+            --progress: 0;
+        }
+
+        100%{
+            --progress: var(--value);
+        }
+    }
+    .Circular_Progress span {
+        font-size: 3rem;
+        color: black;
+        z-index: 1;
+    }
+    .python-code {
+        direction: ltr;
+        text-align: left;
+        white-space: pre-wrap;
+        background-color: #bbdcad;
+        color: #1e1e1e;
+        padding: 15px;
+        margin: 10px;
+        border-radius: 8px;
+        font-family: Consolas, monospace;
+        font-size: 16px;
+        line-height: 1.8;
+        overflow-x: auto;
+    }
+
+    .button {
+        background: #FFD758;
+        border-radius: 7px;
+        font-size: 20px;
+        height: 40px;
+        width: 120px;
+        margin-right: 46%;
+    }
+
+    .button:hover {
+        transform: translateY(-5px);
+        transition: 0.2s;
+    }
+
+    hr {
+        width: 80%;
+    }
+    @media (min-width: 1px) and (max-width: 600px) {
+
+        h2 {
+            font-size: 18px;
+            text-align: justify;
+        }
+
+        .button {
+            margin-right: 35%;
+        }
+    }
+    @media (max-width: 1500px) and (min-width: 900px) {
+
+
+    }
+</style>
+</head>
+<body>
+
+    <h1 style=""></h1>
+    <div class="container">
+        <div class="Circular_Progress" style="--clr:green;--value:{{ percentage }}">
+            <span>{{ percentage }}%</span>
+        </div>
+    </div>
+
+
+
+
+        <p style="display: flex ; justify-content: center ; align-content: center">نمره شما: {{ score }} از {{ total }}</p>
+        <hr>
+        {% for q_id, result in results.items %}
+            <h2>{{result.question }}</h2>
+            {% if result.code %}
+                <pre class="python-code"><code>{{ result.code }}</code></pre>
+            {% endif %}
+            <p>انتخاب شما: {{ result.selected }}</p>
+            <p>جواب: {{ result.correct }}</p>
+            {% if result.is_correct %}
+                <p style="color: green;">درست</p>
+            {% else %}
+                <p style="color: red">نادرست</p>
+            {% endif %}
+            <hr>
+        {% endfor %}
+
+        <a href="{% url 'question' %}">
+            <button class="button">تلاش مجدد</button>
+        </a>
+
+
+</body>
+</html>
