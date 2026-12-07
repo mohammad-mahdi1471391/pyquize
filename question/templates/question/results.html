@@ -21,8 +21,8 @@
 
     .Circular_Progress {
         position: relative;
-        width: 300px;
-        height: 300px;
+        width: 200px;
+        height: 200px;
         background: conic-gradient(var(--clr) calc(var(--progress) * 3.6deg) ,  #eee 0deg);
         border-radius: 50%;
         display:flex;
@@ -37,8 +37,8 @@
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 250px;
-        height: 250px;
+        width: 170px;
+        height: 170px;
         background-color: white;
         border-radius: 50%;
         transform: translate(-50%, -50%);
@@ -100,10 +100,33 @@
         .button {
             margin-right: 35%;
         }
+
+        .Circular_Progress span {
+            font-size: 2rem;
+        }
+
+        div {
+            font-size: 10px;
+        }
     }
     @media (max-width: 1500px) and (min-width: 900px) {
+        h2 {
+            font-size: 14px;
+            text-align: justify;
+        }
 
-
+        .button {
+            margin-right: 35%;
+        }
+        .Circular_Progress span {
+            font-size: 2rem;
+        }
+        div {
+            font-size: 10px;
+        }
+        p {
+            font-size: 12px;
+        }
     }
 </style>
 </head>
@@ -119,7 +142,7 @@
 
 
 
-        <p style="display: flex ; justify-content: center ; align-content: center">نمره شما: {{ score }} از {{ total }}</p>
+    <div><p style="display: flex ; justify-content: center ; align-content: center">نمره شما: {{ score }} از {{ total }}</p></div>
         <hr>
         {% for q_id, result in results.items %}
             <h2>{{result.question }}</h2>
