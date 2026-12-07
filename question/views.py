@@ -188,6 +188,8 @@ def quize (request) :
 
         for q_id, question in questions_dict.items():
             selected_answer = request.POST.get(f'question_{q_id}')
+            if selected_answer is None:
+                selected_answer = "بدون پاسخ"
             correct_answer= question["answer"]
             is_correct = selected_answer == correct_answer
             results[q_id] = {"question": question["question"],
